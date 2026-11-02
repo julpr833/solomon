@@ -28,7 +28,7 @@ class SignupRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'gender' => ['required', 'in:M,F'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'telefono' => ['nullable', 'string', 'max:20', 'regex:'.PhoneNumber::E164_REGEX],
+            'telefono' => ['nullable', 'string', 'max:20', 'regex:' . PhoneNumber::E164_REGEX, 'unique:users,telefono'],
             'password' => [
                 'required',
                 'confirmed', // Exige que exista el campo 'password_confirmation'
@@ -68,6 +68,7 @@ class SignupRequest extends FormRequest
             'telefono.string' => 'El teléfono debe ser una cadena de texto.',
             'telefono.max' => 'El teléfono no puede superar los 20 caracteres.',
             'telefono.regex' => 'Ingresá el teléfono en formato internacional, por ejemplo +5491123456789.',
+            'telefono.unique' => 'Ese número de teléfono ya se encuentra registrado.',
             // Password
             'password.required' => 'La contraseña es obligatoria.',
             'password.confirmed' => 'Las contraseñas no coinciden.',
