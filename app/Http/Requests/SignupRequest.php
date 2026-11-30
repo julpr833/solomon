@@ -28,7 +28,7 @@ class SignupRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'gender' => ['required', 'in:M,F'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'telefono' => ['nullable', 'string', 'max:20', 'regex:' . PhoneNumber::E164_REGEX, 'unique:users,telefono'],
+            'telefono' => ['nullable', 'string', 'max:20', 'regex:'.PhoneNumber::E164_REGEX, 'unique:users,telefono'],
             'password' => [
                 'required',
                 'confirmed', // Exige que exista el campo 'password_confirmation'
